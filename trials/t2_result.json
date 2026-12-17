@@ -1,0 +1,19 @@
+{
+ "tool": "czkawka_cli 12.0.2",
+ "dupGroups": 8,
+ "dupSame": true,
+ "imageGroups": 6,
+ "editedFound": 1,
+ "editedTotal": 5,
+ "editedMissed": [
+  "发朋友圈用/生日小图.jpg",
+  "家庭相册/2019-海边度假/IMG_20190714_0001_edited.jpg",
+  "家庭相册/2020-外婆生日/IMG_20201003_0002_v2.jpg",
+  "家庭相册/2021-春节团圆/IMG_20210212_0003 最终版.jpg"
+ ],
+ "ms": 216,
+ "readOnly": true,
+ "note": "第一次未加 -m 1 时只找到 6 组（默认跳过小文件，两组文本重复漏掉）",
+ "status": "实测通过（相似图默认参数只找出 1/5 个编辑件）",
+ "pass": true
+}

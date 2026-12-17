@@ -1,0 +1,11 @@
+{
+ "tool": "fclones 0.35.0",
+ "groups": 8,
+ "expected": 8,
+ "same": true,
+ "redundant": 9,
+ "ms": 11,
+ "readOnly": true,
+ "status": "实测通过",
+ "pass": true
+}

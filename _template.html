@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>资料寻找测试台 · 资产 59</title>
+<meta name="description" content="一套完全虚构的家庭相册与文档测试集：计时找原件、编辑件、副本、缺失编号和归档错误，记录找错率和遗漏率；另有只读检查自己文件夹的工具，不上传、不删除。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="corner" aria-hidden="true"></span>资料寻找测试台</a>
+    <nav aria-label="页面导航"><a href="#test">计时测试</a><a href="#history">记录</a><a href="#scan">查我的文件夹</a><a href="#set">测试集</a><a href="#report">报告</a><a href="#verify">验证</a></nav>
+  </div>
+</header>
+<main id="top">
+<section class="wrap hero">
+  <div class="hero-text">
+    <p class="pen">资产 59 · 47 个虚构文件 · 6 个寻找任务</p>
+    <h1>老相册翻了三遍，<br>哪张才是原件？</h1>
+    <p class="lede">这里有一本完全虚构的家庭相册：海边度假、外婆生日、春节、登山，外加几份预算文档。里面混着副本、编辑过的照片、放错文件夹的原件，还缺了 3 张。选一个任务，计时去找，看看自己会找错几个、漏掉几个。</p>
+    <p class="note-card"><b>关于来源</b>需求来自一段 Grok 对话（来源：用户 Grok 对话，未独立核验）。那次回复结尾正常，但页面随后出现了“Too many in progress”提示，回复里说已建好的文件夹 /workspace/artifacts/asset59_… 和“已检测到 7 组精确重复”在导出记录和这台机器上都找不到，无法核对。所以测试集是我按对话描述重新生成的，按固定种子可重复生成，查出的是 8 组。</p>
+  </div>
+  <figure class="photo tilt-r">
+    <img src="media/hero-ai.svg" alt="摊开的黑卡纸老相册，照片用相角固定，旁边有几张散落的照片" width="1200" height="675">
+    <figcaption><span class="ai">AI 生成</span>示意图，不是测试集里的照片</figcaption>
+  </figure>
+</section>
+
+<section id="test" class="wrap" aria-label="计时寻找测试">
+  <h2 class="sec">计时测试 <small>只读：勾选不会移动或删除任何东西</small></h2>
+  <div class="tool">
+    <aside class="card">
+      <p class="lab">1 选任务</p>
+      <div id="tasks" class="tasks" role="radiogroup" aria-label="任务"></div>
+      <p id="hint" class="hint"></p>
+      <p class="lab">2 计时</p>
+      <div class="timer"><output id="clock">00:00</output><button id="start" class="b" type="button">开始</button></div>
+      <label class="tick"><input id="showHash" type="checkbox"> 显示 SHA-256 前 8 位（会记进成绩）</label>
+      <label class="lab" for="folder">只看文件夹</label>
+      <select id="folder"></select>
+      <p class="lab">3 交卷</p>
+      <div class="btns"><button id="submit" class="b b-hi" type="button" disabled>交卷</button><button id="clear" class="b" type="button">清空勾选</button></div>
+      <p id="picked" class="hint" aria-live="polite"></p>
+    </aside>
+    <div>
+      <div id="result" class="result" aria-live="polite" hidden></div>
+      <ul id="files" class="album"></ul>
+      <div id="slots" class="slots" hidden></div>
+      <div id="fab" hidden><span id="fabN">已勾选 0 个</span><button id="fabGo" class="b b-hi" type="button">交卷</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="history" class="wrap">
+  <h2 class="sec">我的记录 <small>只存在这台设备的浏览器里</small></h2>
+  <div class="card">
+    <div id="sumTbl"></div>
+    <table class="tbl" id="logTbl"></table>
+    <div class="btns"><button id="csv" class="b" type="button">导出 CSV</button><button id="wipe" class="b" type="button">清空记录</button></div>
+  </div>
+</section>
+
+<section id="scan" class="wrap">
+  <h2 class="sec">只读检查我的文件夹 <small>文件在浏览器里算哈希，不上传、不改动、不删除</small></h2>
+  <div class="two">
+    <div class="card">
+      <label class="lab" for="dir">选一个文件夹</label>
+      <input id="dir" type="file" webkitdirectory multiple>
+      <p class="hint">先按文件大小筛：只有大小相同的文件才算 SHA-256，跟 fclones 的做法一样，省时间。单个文件超过 512 MB 的跳过（建议值）。</p>
+      <p class="lab">或者</p>
+      <button id="demo" class="b" type="button">用本站测试集演示</button>
+      <p id="scanStat" class="hint" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <div id="groups"><p class="hint">结果会显示在这里：每组字节完全相同的文件，以及“建议保留”哪一份。建议只按文件名和修改时间排，删不删由你决定。</p></div>
+      <div id="gaps"></div>
+    </div>
+  </div>
+</section>
+
+<section id="set" class="wrap pair">
+  <figure class="photo tilt-l">
+    <img src="media/sketch-ai.svg" alt="桌上几个分类托盘，分别放着照片和打印的文档" width="1200" height="675" loading="lazy">
+    <figcaption><span class="ai">AI 生成</span>示意图</figcaption>
+  </figure>
+  <div class="card">
+    <h3>测试集里有什么</h3>
+    <div id="setInfo"></div>
+    <p class="hint">生成：python3 kit/make_testset.py（种子 20261217，可重复）。只读查重：python3 kit/find_duplicates.py out/testset。照片是程序画的色块和文字，不是真实家庭照片。</p>
+  </div>
+</section>
+
+<section id="repos" class="wrap">
+  <h2 class="sec">{{NREPO}} 个仓库评分卡 <small>分数为推断；最新提交与许可证于 2026-12-17 读取</small></h2>
+  <div class="figs">{{REPO_FIGS}}</div>
+</section>
+
+<section id="report" class="wrap doc">
+{{DOC}}
+</section>
+</main>
+<footer class="wrap foot"><p>测试集完全虚构。代码 MIT。更新于 {{DATE}} 上海时间。</p></footer>
+<script src="data/testset.js"></script>
+<script src="data/thumbs.js"></script>
+<script src="lib/recover.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
