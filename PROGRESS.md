@@ -12,3 +12,7 @@
 - [i] 17:11 误把 make_testset.py --help 当帮助运行，它按默认参数重写了 out/testset；已核对 47 个文件哈希与 mtime 和清单完全一致（固定种子），无影响
 - [!] 17:27 未认证 curl 查询 GitHub API 返回 403（API rate limit exceeded，reset 17:47:17），chat-28 还没建仓；按提示等到重置后先查再建
 - [x] 18:27 现状核对：28 仓库仍不存在（API 404），API 额度已恢复
+- [x] 建仓 chat-28 成功（18:29）
+- [x] main 首推 b6f3d8e（18:29）
+- [x] gh-pages 分支已建（18:29）
+- [x] Pages 上线 HEAD 检查 + 线上 UI 测试（18:31）
