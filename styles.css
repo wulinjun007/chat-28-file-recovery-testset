@@ -15,7 +15,7 @@ nav a:hover,nav a:focus{color:var(--pen)}
 .pen{font-family:"Kaiti SC","STKaiti","KaiTi","AR PL UKai CN",serif;color:var(--wax);margin:0 0 6px}
 h1{font-size:40px;line-height:1.25;margin:0 0 16px;font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif}
 .lede{color:#e6dfd2;font-size:16px}
-.note-card{background:var(--ivory);color:#2b2620;padding:12px 14px;font-size:14px;transform:rotate(-.4deg);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.note-card{overflow-wrap:anywhere;background:var(--ivory);color:#2b2620;padding:12px 14px;font-size:14px;transform:rotate(-.4deg);box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .note-card b{color:var(--red);margin-right:6px}
 .photo{margin:0;background:var(--ivory);padding:10px 10px 6px;position:relative;box-shadow:0 8px 22px rgba(0,0,0,.5)}
 .photo img{width:100%;height:auto;display:block}
@@ -78,7 +78,7 @@ select,input[type=file]{width:100%;background:var(--card);color:var(--pen);borde
 .figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .figs figure{margin:0;background:var(--ivory);padding:8px}
 .figs img{width:100%;height:auto;display:block}
-.doc{margin-top:56px}
+.doc{margin-top:56px;overflow-wrap:anywhere}
 .doc h2{font-family:"Songti SC","Noto Serif CJK SC",serif;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-top:44px}
 .doc h3{color:var(--wax)}
 .doc table{border-collapse:collapse;font-size:13px;display:block;overflow-x:auto;margin:10px 0}
