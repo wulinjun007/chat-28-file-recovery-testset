@@ -16,3 +16,5 @@
 - [x] main 首推 b6f3d8e（18:29）
 - [x] gh-pages 分支已建（18:29）
 - [x] Pages 上线 HEAD 检查 + 线上 UI 测试（18:31）
+- [x] main 二推 f694c1a（18:34）
+- [x] gh-pages 二推 5d48eee（18:34）
